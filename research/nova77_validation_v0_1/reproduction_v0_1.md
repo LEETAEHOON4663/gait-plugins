@@ -67,6 +67,30 @@ python "$R/verify_v0_1.py" --stage full --run "$R/runs/full" --toaga
 
 TOAGA가 없으면 마지막 두 명령에서 각각 `--toaga-tracks 경로`, `--toaga`를 생략한다. 출력은 `pilot/`, `model_pose_error/`, `direction_bias/` 아래에 생성된다. 검산기는 공개 표·계수의 행, 키, 숫자를 비교하고 부동소수점 차이에는 절대·상대 허용오차 1e−6을 쓴다. 전체 실행에서는 종전 ±오차 주입 점수 1,416개도 검사한다. 개인별 점수와 폴드 배정은 로컬 실행 폴더에 저장된다. 새 조건은 새 출력 폴더를 사용한다.
 
+이 엄격한 대조는 **같은 추출본으로 계산을 반복한 경우**에 사용한다. 원본 RGB부터 새로 추론하면 같은 장비에서도 관절 좌표에 작은 차이가 생겼다. 다른 팀원이 새로 추출한 경우에는 먼저 참가자·영상 수를 맞추고, 아래처럼 방법별 위치 오차 차이를 mm로 확인할 수 있다. 이 반복 차이에 대한 임상 허용 기준은 정하지 않았다.
+
+```bash
+python - "$R" "$R/runs/full" <<'PY'
+import sys
+from pathlib import Path
+import pandas as pd
+
+experiment, run = map(Path, sys.argv[1:])
+name = "correction_summary_v0_1.csv"
+columns = ["n_subject", "n_clips", "mpjpe"]
+def heldout(path):
+    rows = pd.read_csv(path).query("split == 'heldout'")
+    return rows.set_index("method")[columns]
+
+result = heldout(experiment / "published" / name).join(
+    heldout(run / "direction_bias" / name), how="outer",
+    lsuffix="_published", rsuffix="_rerun",
+)
+result["delta_mm"] = result.mpjpe_rerun - result.mpjpe_published
+print(result.round(3).to_string())
+PY
+```
+
 ## 4. 원본 영상에서 Nova-77 만들기
 
 이미 JSONL이 있다면 3절부터 실행한다. 재추출은 CUDA GPU, FFmpeg(libx264), 로컬 NVIDIA Body Pose NIM 1.0.1, 동작하는 공식 Python gRPC 클라이언트가 필요하다. 이 실험의 NIM 이미지 digest는 `sha256:d16067a1088e68af9590a43a40d576401038f47fc3991cdf0f76c08af6f34df8`이고 클라이언트 커밋은 `d02b7d57541b8598ac4c057947b10b2e42ccb1ee`다. WSL 실험 장비는 CUDA IPC 오류 때문에 프레임을 호스트 메모리를 통해 내부 Triton에 전달했다. 다른 서버 구성에서는 먼저 대표 영상의 결과를 대조한다. [NVIDIA NIM 안내](https://docs.nvidia.com/nim/maxine/body-pose/latest/basic-inference.html) · [클라이언트](https://github.com/NVIDIA-Maxine/nim-clients)
@@ -111,7 +135,7 @@ python "$R/extract_toaga_v0_2.py" --resume
 
 ## 팀 공유본에서 확인한 범위
 
-저장된 JSONL과 광학 원자료에서 재계산한 결과는 공개 기준 표·계수 15개와 일치했다. 기존 TOAGA 박스에 이 버전의 보행자 선택 규칙을 적용했을 때 28편에서 59,453프레임이 선택됐다. TOAGA 원본 28편 전체의 GPU 재추출은 이번 배포 검산에서 반복하지 않았다.
+저장된 JSONL과 광학 원자료에서 CUDA로 모델 점수를 계산한 실행과, 별도 빈 출력 폴더에서 README의 CPU 전체 명령으로 계산한 실행 모두 공개 기준 표·계수 15개와 허용오차 내에서 일치했다. 두 실행 모두 TOAGA 28편과 KOA 오차 주입 점수 1,416개를 포함했다. 기존 TOAGA 박스에 이 버전의 보행자 선택 규칙을 적용했을 때 28편에서 59,453프레임이 선택됐다. TOAGA 원본 28편 전체의 GPU 재추출은 이번 배포 검산에서 반복하지 않았다.
 
 GPJATK와 KOA-PD-NM은 원본 영상부터 각각 한 편을 다시 추출했다. 두 경우 모두 원래 추출본과 프레임 번호·시각·검출 유무가 일치했다. 아래 거리는 검출된 모든 영상 프레임의 Nova-77 3D 점을 원래 추출본의 같은 프레임·같은 점과 비교한 값이다. GPU 재추론의 반복 차이와 Vicon 대비 오차는 다른 측정값이다.
 
