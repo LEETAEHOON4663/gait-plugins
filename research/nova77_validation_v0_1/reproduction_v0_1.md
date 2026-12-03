@@ -83,7 +83,7 @@ export CV_NOVA_FFMPEG="$(command -v ffmpeg)"
 
 **GPJATK.** 25 FPS·960×540에서 YOLO26s와 BoT-SORT로 추적하고 가장 긴 트랙을 선택한다. 검출 프로세스가 종료된 뒤 NIM 추론을 시작한다. 원본 4명에는 기본·실측 초점거리, 새 8명에는 실측 초점거리를 적용한다. 한 영상만 시험하려면 `track`과 `infer` 양쪽 명령에 예를 들어 `--trial p2s1 --camera c1`을 추가한다. [추출기](extract_gpjatk_v0_2.py)
 
-**KOA-PD-NM.** 원본을 `$GAIT_INPUT_ROOT/datasets/KOA-PD-NM/extracted` 아래에 원래 하위 폴더 구조로 준비한다. 추출기는 30 FPS로 변환하고 MediaPipe로 박스를 만든 뒤 Nova-77을 호출한다. 원본 실험에서는 189편의 JSONL을 얻었고 이후 서로 다른 모델의 입력 적격 조건을 적용했다. 실패 내역은 배치 상태 로그에서 확인한다. 기존 다른 코호트의 파일이 있는 경우 전용 입력 루트를 지정한다. [추출기](extract_koa_v0_2.py)
+**KOA-PD-NM.** 원본을 `$GAIT_INPUT_ROOT/datasets/KOA-PD-NM/extracted` 아래에 원래 하위 폴더 구조로 준비한다. 추출기는 30 FPS로 변환하고 MediaPipe로 박스를 만든 뒤 Nova-77을 호출한다. 원본 실험에서는 189편의 JSONL을 얻었고 이후 서로 다른 모델의 입력 적격 조건을 적용했다. 실패 내역은 배치 상태 로그에서 확인한다. 기존 메타데이터에서는 이번 입력과 같은 출력 경로의 행만 갱신한다. [추출기](extract_koa_v0_3.py)
 
 ```bash
 python "$R/extract_gpjatk_v0_2.py" track --weights "$GAIT_YOLO_WEIGHTS"
@@ -95,7 +95,7 @@ python "$R/extract_gpjatk_v0_2.py" track --weights "$GAIT_YOLO_WEIGHTS"
   trap 'docker stop "$GAIT_NIM_CONTAINER" >/dev/null' EXIT
   curl --retry 120 --retry-all-errors --retry-delay 2 -fsS http://127.0.0.1:8000/v1/health/ready
   python "$R/extract_gpjatk_v0_2.py" infer --client "$GAIT_NIM_CLIENT" --ffmpeg "$CV_NOVA_FFMPEG"
-  python "$R/extract_koa_v0_2.py"
+  python "$R/extract_koa_v0_3.py"
 )
 docker inspect --format '{{.State.Status}}' "$GAIT_NIM_CONTAINER"
 ```
@@ -118,6 +118,6 @@ GPJATK와 KOA-PD-NM은 원본 영상부터 각각 한 편을 다시 추출했다
 | 대표 입력 | 검출 프레임 / 전체 | 관절당 평균 거리 | 단일 점 최대 거리 |
 | --- | ---: | ---: | ---: |
 | GPJATK 홀드아웃 p2s1, c1 | 155/155 | 0.0385 mm | 0.560 mm |
-| KOA-PD-NM 1편 | 180/256 | 0.0946 mm | 1.933 mm |
+| KOA-PD-NM 1편, 두 번 재실행 | 두 번 모두 180/256 | 0.0946–0.1091 mm | 1.931–1.933 mm |
 
 GPJATK의 YOLO26s 박스·선택 ID도 기존 기록과 일치했다. 두 영상 처리 후 전용 NIM 컨테이너 상태는 `exited`였다.

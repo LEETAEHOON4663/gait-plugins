@@ -1,6 +1,7 @@
 """Batch local Nova-77 inference. MediaPipe supplies boxes only."""
 import numpy as np
 import csv
+import fcntl
 import json
 import math
 import os
@@ -160,17 +161,31 @@ def run_one(item):
             "width":width, "height":height, "fps":30, **label}
 
 
-def main():
-    cv2.setNumThreads(1)
-    records = list_videos()
-    report = ROOT / "frame_reports"
-    report.mkdir(parents=True, exist_ok=True)
+def update_metadata(path, records):
     fields = ["dataset","source","output","subject_id","group","condition","sequence","severity",
               "direction","session","session_meaning","trial"]
-    with (report / "video_metadata_v0_1.csv").open("w", newline="", encoding="utf-8-sig") as output:
+    inventory = {}
+    if path.exists():
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            fields = list(dict.fromkeys([*(reader.fieldnames or []), *fields]))
+            for row in reader:
+                inventory[row["output"]] = row
+    for label, _ in records:
+        key = label["output"]
+        inventory[key] = {**inventory.get(key, {}), **label}
+    partial = path.with_suffix(".csv.tmp")
+    with partial.open("w", newline="", encoding="utf-8-sig") as output:
         writer = csv.DictWriter(output, fields)
         writer.writeheader()
-        writer.writerows(label for label, _ in records)
+        writer.writerows(inventory.values())
+    partial.replace(path)
+
+
+def main(report):
+    cv2.setNumThreads(1)
+    records = list_videos()
+    update_metadata(report / "video_metadata_v0_1.csv", records)
     print(f"Inventory: {len(records)} videos", flush=True)
     failures = 0
     with (report / "batch_status_v0_1.jsonl").open("a") as output:
@@ -190,4 +205,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    report = ROOT / "frame_reports"
+    report.mkdir(parents=True, exist_ok=True)
+    with (report / "koa_extraction.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        main(report)
