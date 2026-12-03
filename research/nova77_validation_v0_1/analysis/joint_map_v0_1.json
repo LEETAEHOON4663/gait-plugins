@@ -1,0 +1,124 @@
+{
+  "root": {
+    "nova": 0,
+    "c3d": "PELO",
+    "trc": [
+      "LASI",
+      "RASI",
+      "LPSI",
+      "RPSI"
+    ]
+  },
+  "points": [
+    {
+      "nova": 12,
+      "name": "어깨 왼쪽",
+      "c3d": "LSHO",
+      "trc": [
+        "LSHO"
+      ],
+      "primary": false
+    },
+    {
+      "nova": 40,
+      "name": "어깨 오른쪽",
+      "c3d": "RSHO",
+      "trc": [
+        "RSHO"
+      ],
+      "primary": false
+    },
+    {
+      "nova": 13,
+      "name": "팔꿈치 왼쪽",
+      "c3d": "LHUO",
+      "trc": [
+        "LELB"
+      ],
+      "primary": true
+    },
+    {
+      "nova": 41,
+      "name": "팔꿈치 오른쪽",
+      "c3d": "RHUO",
+      "trc": [
+        "RELB"
+      ],
+      "primary": true
+    },
+    {
+      "nova": 14,
+      "name": "손목 왼쪽",
+      "c3d": "LRAO",
+      "trc": [
+        "LWRA",
+        "LWRB"
+      ],
+      "primary": true
+    },
+    {
+      "nova": 42,
+      "name": "손목 오른쪽",
+      "c3d": "RRAO",
+      "trc": [
+        "RWRA",
+        "RWRB"
+      ],
+      "primary": true
+    },
+    {
+      "nova": 68,
+      "name": "무릎 왼쪽",
+      "c3d": "LFEO",
+      "trc": [
+        "LKNE"
+      ],
+      "primary": true
+    },
+    {
+      "nova": 73,
+      "name": "무릎 오른쪽",
+      "c3d": "RFEO",
+      "trc": [
+        "RKNE"
+      ],
+      "primary": true
+    },
+    {
+      "nova": 69,
+      "name": "발목 왼쪽",
+      "c3d": "LTIO",
+      "trc": [
+        "LANK"
+      ],
+      "primary": true
+    },
+    {
+      "nova": 74,
+      "name": "발목 오른쪽",
+      "c3d": "RTIO",
+      "trc": [
+        "RANK"
+      ],
+      "primary": true
+    },
+    {
+      "nova": 71,
+      "name": "발끝 왼쪽",
+      "c3d": "LTOE",
+      "trc": [
+        "LTOE"
+      ],
+      "primary": false
+    },
+    {
+      "nova": 76,
+      "name": "발끝 오른쪽",
+      "c3d": "RTOE",
+      "trc": [
+        "RTOE"
+      ],
+      "primary": false
+    }
+  ]
+}

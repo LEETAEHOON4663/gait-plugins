@@ -1,0 +1,14 @@
+{
+  "people": 8,
+  "permutations_per_person": 24,
+  "permutations_sampled": 50000,
+  "seed": 20261202,
+  "matched": 61.229720671666534,
+  "random_mean": 70.46949407572365,
+  "random_quantiles": [
+    67.43378190564741,
+    70.47332380610487,
+    73.52590458216206
+  ],
+  "p_lower": 1.999960000799984e-05
+}

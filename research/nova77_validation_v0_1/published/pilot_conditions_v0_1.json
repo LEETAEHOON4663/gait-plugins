@@ -1,0 +1,64 @@
+{
+  "calibrated": {
+    "mpjpe_mm": 264.76697579150294,
+    "pelvis_mpjpe_mm": 126.48798025740881,
+    "pa_mpjpe_mm": 33.40326919114119,
+    "pelvis_position_error_mm": 276.3217897677308,
+    "pose_frames": 4257,
+    "video_frames": 4260,
+    "matched_camera_frames": 4232,
+    "unique_trial_frames": 1058,
+    "joint_comparisons": 33856,
+    "world_cross_view_mpjpe_mm": 406.98293957189395,
+    "pelvis_cross_view_mpjpe_mm": 55.87888355916929,
+    "vicon_projection_to_nova_2d_px": 4.142994286339319,
+    "lag_sensitivity_mm": {
+      "-1": 264.1616513429847,
+      "0": 264.76697579150294,
+      "1": 275.89722076352325
+    },
+    "by_camera_mpjpe_mm": {
+      "c1": 235.95218003316234,
+      "c2": 183.94462905375602,
+      "c3": 273.713130275427,
+      "c4": 365.4579638036665
+    },
+    "by_camera_pelvis_depth_bias_mm": {
+      "c1": 178.0454230937639,
+      "c2": 90.57397355749076,
+      "c3": 208.807099545468,
+      "c4": 336.5038614908039
+    }
+  },
+  "default": {
+    "mpjpe_mm": 4140.973442746313,
+    "pelvis_mpjpe_mm": 115.28273036953858,
+    "pa_mpjpe_mm": 34.08217737686897,
+    "pelvis_position_error_mm": 4108.865340821137,
+    "pose_frames": 4257,
+    "video_frames": 4260,
+    "matched_camera_frames": 4232,
+    "unique_trial_frames": 1058,
+    "joint_comparisons": 33856,
+    "world_cross_view_mpjpe_mm": 6662.848805429741,
+    "pelvis_cross_view_mpjpe_mm": 64.11979569050204,
+    "vicon_projection_to_nova_2d_px": 4.143001115630033,
+    "lag_sensitivity_mm": {
+      "-1": 4141.063040871027,
+      "0": 4140.973442746313,
+      "1": 4141.2155280199895
+    },
+    "by_camera_mpjpe_mm": {
+      "c1": 3322.6070956171925,
+      "c2": 4769.7411803875175,
+      "c3": 3497.7938034250474,
+      "c4": 4973.751691555495
+    },
+    "by_camera_pelvis_depth_bias_mm": {
+      "c1": 3284.3021246389035,
+      "c2": 4729.141318010288,
+      "c3": 3462.3362826754246,
+      "c4": 4953.217516733653
+    }
+  }
+}

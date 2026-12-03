@@ -2,6 +2,8 @@
 
 AI 수업 팀 프로젝트의 가능성 시연입니다. 스켈레톤 하나를 공통 입력으로 받아, 질병별 연구 모델이 각자 필요한 정보만 가져가 판정하는 플러그인 구조입니다. 연구용 시연이며 진단 도구가 아닙니다.
 
+[Nova-77 보행 자세와 질병 모델 검증](research/nova77_validation_v0_1/README.md)에서 Vicon 대비 시점별 오차, 보정 전후의 특징·판정 변화, 재현 코드와 공개 집계를 확인할 수 있습니다.
+
 ```
 NVIDIA 77관절 JSONL
    → core/nova77.py    형식 검사, 공통 스켈레톤(77관절 전체, 읽기 전용)
@@ -224,7 +226,7 @@ KOA-PD-NM 189개(KOA 100, NM 59, PD 30)와 Hip_OA 571개. 2개는 추출 실패(
 
 판정기 자체 시험: 실제 TOAGA 관절로 AlphaPose(차이 0)와 Detectron은 통과, OpenPose는 탈락해야 하고 세 경우 모두 맞았습니다(`scripts/toaga_selftest.py`). 2D 직접 비교와 시점 변환 비교(아래 카메라의 3D를 가상 위 카메라로 바꿔 실제 위 카메라와 비교)는 합성 걸음으로 시험했습니다.
 
-**다음 단계:** 팀원이 TOAGA 영상 28개를 NVIDIA로 추출하면([requests/toaga_nim_request.md](requests/toaga_nim_request.md)) 명령 한 번으로 판정됩니다.
+TOAGA 영상 28편의 Nova-77 추출본에서 72개 기준 보행 중 61개(84.72%)가 매칭됐습니다. 매칭된 보행의 등급 변경은 AlphaPose 모델 12/61, Detectron 모델 22/61이었습니다. [비교 결과와 판정 기준](research/nova77_validation_v0_1/report_v0_1.md) · [재실행 안내](research/nova77_validation_v0_1/reproduction_v0_1.md)
 
 ```bash
 python scripts/toaga_compare.py data/toaga/nova77 data/toaga/x/PoseTracking third_party/stgcn_parkinsonism_prediction results

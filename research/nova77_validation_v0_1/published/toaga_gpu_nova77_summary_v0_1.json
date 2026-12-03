@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "seconds": 2623.0828450209956,
+  "samples": 25726,
+  "baseline_vram_mib": 23872,
+  "mean_gpu_busy_percent": 81.0738552437223,
+  "peak_gpu_busy_percent": 92,
+  "peak_memory_activity_percent": 62,
+  "peak_vram_mib": 24417,
+  "peak_vram_percent": 74.88269390008281,
+  "peak_power_w": 293.08
+}

@@ -1,0 +1,8 @@
+# Analysis environment used for the reference results (Python 3.12, Linux).
+# Install the platform-specific torch build separately. Tested with 2.14.0+cu130.
+numpy==2.5.3
+scipy==1.17.1
+pandas==3.0.3
+scikit-learn==1.8.0
+matplotlib==3.10.8
+ezc3d==1.7.2

@@ -1,0 +1,30 @@
+{
+  "version": "8.4.220",
+  "checkpoint_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+  "options": {
+    "imgsz": 960,
+    "device": 0,
+    "quantize": 16,
+    "classes": [
+      0
+    ],
+    "conf": 0.1,
+    "nms": false,
+    "verbose": false
+  },
+  "batch_size": 16,
+  "tracker": {
+    "tracker_type": "botsort",
+    "track_high_thresh": 0.25,
+    "track_low_thresh": 0.1,
+    "new_track_thresh": 0.25,
+    "track_buffer": 60,
+    "match_thresh": 0.8,
+    "fuse_score": true,
+    "gmc_method": "none",
+    "proximity_thresh": 0.5,
+    "appearance_thresh": 0.8,
+    "with_reid": false,
+    "model": "auto"
+  }
+}
